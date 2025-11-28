@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ヒカキン歴史年表</title>
+    <style>
+        /* ページ全体の基本設定 */
+        body { 
+            font-family: sans-serif; 
+            background-color: #f0f0f0; 
+            padding: 20px; 
+        }
+        /* タイムラインアイテムのカードデザイン */
+        .timeline-item {
+            background: white;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        /* 日付のスタイル */
+        .date { 
+            color: #888; 
+            font-weight: bold; 
+            font-size: 1.1em;
+        }
+        /* 年齢バッジのスタイル */
+        .age-badge {
+            background-color: #ff0000;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        /* タイトル（H2）のスタイル */
+        h2 { 
+            margin-top: 5px; 
+            color: #333; 
+        }
+        /* ナビゲーションの上下マージン */
+        nav {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <nav style="background: #333; padding: 10px; border-radius: 5px; text-align: center;">
+        <a href="{% url 'index' %}" style="color: white; margin: 0 10px; text-decoration: none;">年表</a>
+        <a href="{% url 'profile' %}" style="color: white; margin: 0 10px; text-decoration: none;">プロフィール</a>
+        <a href="{% url 'links' %}" style="color: white; margin: 0 10px; text-decoration: none;">チャンネル一覧</a>
+        <a href="{% url 'contact' %}" style="color: white; margin: 0 10px; text-decoration: none;">お問い合わせ</a>
+    </nav>
+    <hr>
+
+    <h1>HIKAKIN HISTORY</h1>
+
+    {% for event in events %}
+        <div class="timeline-item">
+            <div class="date">
+                {{ event.date }}
+                <span class="age-badge">当時 {{ event.get_age }}歳</span>
+            </div>
+
+            <h2>{{ event.title }}</h2>
+            <p>{{ event.description }}</p>
+
+            {% if event.video_url %}
+                <p><a href="{{ event.video_url }}" target="_blank">📺 動画を見る</a></p>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+</body>
+</html>

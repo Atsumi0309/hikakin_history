@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>HIKAKIN プロフィール</title>
+    <style>
+        body { font-family: sans-serif; background-color: #fafafa; padding: 20px; text-align: center; }
+        .profile-card {
+            background: white;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #ff0000; margin-bottom: 5px; }
+        .job { color: #666; font-weight: bold; margin-bottom: 20px; }
+        table { width: 100%; text-align: left; margin-top: 20px; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #eee; }
+        th { color: #888; }
+        .btn-back { display: inline-block; margin-top: 30px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <h1>HIKAKIN</h1>
+        <div class="job">YouTuber / Human Beatboxer</div>
+
+        <p>日本を代表するYouTuber。HIKAKINTV、HikakinGamesなど複数のチャンネルを運営。</p>
+
+        <table>
+            <tr>
+                <th>出身地</th>
+                <td>新潟県 妙高市</td>
+            </tr>
+            <tr>
+                <th>生年月日</th>
+                <td>1989年4月21日</td>
+            </tr>
+            <tr>
+                <th>血液型</th>
+                <td>O型</td>
+            </tr>
+            <tr>
+                <th>所属</th>
+                <td>UUUM株式会社</td>
+            </tr>
+        </table>
+
+        <a href="{% url 'index' %}" class="btn-back">← トップページに戻る</a>
+    </div>
+
+</body>
+</html>

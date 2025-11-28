@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>お問い合わせ</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 20px; padding: 10px 20px; background: #ff0000; color: white; border: none; cursor: pointer; }
+        a { display: block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>✉ お問い合わせ</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">送信する</button>
+    </form>
+    <a href="{% url 'index' %}">← トップページに戻る</a>
+</body>
+</html>

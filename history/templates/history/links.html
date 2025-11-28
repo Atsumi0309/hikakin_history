@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>チャンネル一覧</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            background-color: #fff0f5; /* 薄いピンク */
+            padding: 20px; 
+            text-align: center;
+        }
+        .link-card {
+            background: white;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #ff0000; margin-bottom: 20px; }
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 15px; }
+        .channel-link {
+            display: block;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .channel-link:hover {
+            background-color: #ff0000;
+            color: white;
+            border-color: #ff0000;
+        }
+        .btn-back { display: inline-block; margin-top: 30px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="link-card">
+        <h1>運営チャンネル一覧</h1>
+        <p>HIKAKINが運営する主なYouTubeチャンネルです。</p>
+
+        <ul>
+            <li>
+                <a href="https://www.youtube.com/user/HIKAKIN" target="_blank" class="channel-link">
+                    HIKAKIN (メイン)
+                </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/user/HikakinTV" target="_blank" class="channel-link">
+                    HikakinTV (日常)
+                </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/user/HikakinGames" target="_blank" class="channel-link">
+                    HikakinGames (ゲーム実況)
+                </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/user/HikakinBlog" target="_blank" class="channel-link">
+                    HikakinBlog (ブログ)
+                </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/results?search_query=ヒカキン+切り抜き" target="_blank" class="channel-link">
+                    Hikakin Clip TV
+                </a>
+            </li>
+        </ul>
+
+        <a href="{% url 'index' %}" class="btn-back">← トップページに戻る</a>
+    </div>
+
+</body>
+</html>
